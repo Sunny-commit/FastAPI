@@ -1,721 +1,668 @@
-# FastAPI - Asynchronous Web Framework Implementation
+# ⚡ FastAPI - Modern Async Web Framework
 
-A comprehensive set of FastAPI projects demonstrating modern REST API development patterns, advanced features, and real-world applications using Python's high-performance async framework.
+A **high-performance async web API** showcasing FastAPI's modern Python features including automatic API documentation, data validation, async/await, WebSockets, and production-grade deployment patterns for building scalable microservices.
 
-## Overview
+## 🎯 Overview
 
-This repository contains multiple FastAPI implementations showcasing production-grade API development. FastAPI combines high performance with easy development, including automatic interactive API documentation and full async/await support.
+This project demonstrates:
+- ✅ Async/await design patterns
+- ✅ Pydantic data validation
+- ✅ Automatic OpenAPI documentation
+- ✅ Dependency injection
+- ✅ WebSocket real-time communication
+- ✅ JWT authentication
+- ✅ CORS & security middleware
+- ✅ Background tasks
+- ✅ Database integration (async SQLAlchemy)
 
-## Featured Projects
+## 🏗️ Architecture
 
-### 1. **Choose-Your-Own-Story Backend**
-An interactive storytelling API that uses generative AI to create dynamic, branching narratives.
-
-**Features:**
-- Dynamic story generation with multiple paths
-- User choice tracking and history
-- AI-powered narrative branching
-- Real-time story progression
-- Character and setting persistence
-
-## Key Features
-
-### Core FastAPI Features
-✅ **Async/Await Support** - Non-blocking I/O operations
-✅ **Automatic API Documentation** - Swagger UI and ReDoc
-✅ **Data Validation** - Pydantic models with JSON Schema
-✅ **Type Hints** - Full Python type annotation support
-✅ **Dependency Injection** - Modular and testable code
-✅ **Security** - Built-in OAuth2, JWT support
-✅ **CORS Handling** - Cross-origin request management
-✅ **Error Handling** - Comprehensive exception handling
-
-### Application Features
-✅ **Story Generation** - AI-powered narrative creation
-✅ **Choice Tracking** - User decision history
-✅ **Session Management** - Multi-user story sessions
-✅ **Endpoint Versioning** - API version management
-✅ **Response Streaming** - Real-time data delivery
-✅ **Request Validation** - Automatic input validation
-✅ **Rate Limiting** - Request throttling
-✅ **Logging** - Comprehensive application logging
-
-## Technology Stack
-
-### Core Framework
-- **FastAPI 0.109+**: Modern async web framework
-- **Python 3.8+**: Programming language
-- **Uvicorn**: ASGI server for high performance
-
-### Data & Validation
-- **Pydantic 2.0+**: Data validation and serialization
-- **SQLAlchemy**: Database ORM (optional)
-- **Alembic**: Database migrations (optional)
-
-### API Documentation
-- **Swagger UI**: Interactive API documentation
-- **ReDoc**: Alternative documentation
-- **OpenAPI 3.0**: API specification
-
-### AI Integration
-- **LangChain**: LLM orchestration
-- **OpenAI**: GPT models for story generation
-- **Anthropic Claude**: Alternative LLM provider
-
-### Utilities
-- **Python-Dotenv**: Environment configuration
-- **Requests**: HTTP client for external APIs
-- **Pytest**: Testing framework
-- **httpx**: Async HTTP client
-
-## Project Structure
-
+### FastAPI Application Structure
 ```
-FastAPI/
-├── choose-your-own-story/
-│   ├── backend/
-│   │   ├── app.py                 # Main FastAPI application
-│   │   ├── main.py                # Entry point
-│   │   ├── config.py              # Configuration management
-│   │   ├── models/
-│   │   │   ├── story.py          # Story data models
-│   │   │   ├── choice.py         # Choice models
-│   │   │   └── user.py           # User models
-│   │   ├── schemas/
-│   │   │   ├── story_schema.py   # Pydantic schemas
-│   │   │   └── choice_schema.py  # Choice schemas
-│   │   ├── routes/
-│   │   │   ├── story.py          # Story endpoints
-│   │   │   ├── choice.py         # Choice endpoints
-│   │   │   ├── user.py           # User endpoints
-│   │   │   └── health.py         # Health check
-│   │   ├── services/
-│   │   │   ├── story_service.py  # Story logic
-│   │   │   ├── ai_service.py     # AI integration
-│   │   │   └── user_service.py   # User management
-│   │   ├── database/
-│   │   │   ├── init.py           # DB initialization
-│   │   │   ├── models.py         # SQLAlchemy models
-│   │   │   └── session.py        # Session management
-│   │   ├── utils/
-│   │   │   ├── exceptions.py     # Custom exceptions
-│   │   │   ├── logging.py        # Logging config
-│   │   │   └── validators.py     # Custom validators
-│   │   ├── middleware/
-│   │   │   ├── logging.py        # Request/response logging
-│   │   │   ├── error_handler.py  # Error middleware
-│   │   │   └── auth.py           # Authentication
-│   │   ├── tests/
-│   │   │   ├── test_stories.py   # Story tests
-│   │   │   ├── test_choices.py   # Choice tests
-│   │   │   └── test_integration.py
-│   │   ├── requirements.txt       # Dependencies
-│   │   ├── .env.example          # Environment template
-│   │   └── README.md             # Project documentation
-│   └── frontend/ (Optional)
-├── README.md
-└── requirements.txt (Root-level dependencies)
+fastapi_app/
+├── main.py              # Application entry point
+├── config.py            # Configuration
+├── requirements.txt     # Dependencies
+├── app/
+│   ├── __init__.py
+│   ├── models.py        # Pydantic models
+│   ├── database.py      # Database setup
+│   ├── dependencies.py  # Dependency injection
+│   ├── routers/         # API routes
+│   │   ├── users.py
+│   │   ├── posts.py
+│   │   └── health.py
+│   ├── schemas/         # Request/Response schemas
+│   │   ├── user.py
+│   │   └── post.py
+│   └── utils/           # Helper functions
+│       └── security.py
+├── tests/               # Unit & integration tests
+└── docker-compose.yml   # Local development
 ```
 
-## Installation & Setup
+### Tech Stack
+| Component | Technology |
+|-----------|-----------|
+| **Framework** | FastAPI 0.95+ |
+| **Server** | Uvicorn (async ASGI) |
+| **Validation** | Pydantic v2 |
+| **Database** | SQLAlchemy async, PostgreSQL |
+| **Auth** | JWT, python-jose |
+| **Documentation** | Swagger UI, ReDoc |
+| **Testing** | pytest, Testclient |
+| **Deployment** | Docker, Kubernetes |
 
-### Prerequisites
-```
-- Python 3.8+
-- pip and virtualenv
-- PostgreSQL (optional, SQLite for dev)
-- Redis (optional, for caching)
-```
+## ⚙️ Core Components
 
-### Setup Instructions
-
-1. **Clone the Repository**
-```bash
-git clone https://github.com/Sunny-commit/FastAPI.git
-cd FastAPI
-```
-
-2. **Create Virtual Environment**
-```bash
-python -m venv venv
-source venv/bin/activate  # Windows: venv\Scripts\activate
-```
-
-3. **Install Dependencies**
-```bash
-cd choose-your-own-story/backend
-pip install -r requirements.txt
-```
-
-4. **Configure Environment Variables**
-
-Create `.env` file:
-```env
-# Application
-DEBUG=True
-APP_NAME="Choose Your Own Story API"
-APP_VERSION="1.0.0"
-
-# Database
-DATABASE_URL=sqlite:///./test.db
-# Or for PostgreSQL:
-# DATABASE_URL=postgresql://user:password@localhost/dbname
-
-# API Keys
-OPENAI_API_KEY=your_openai_key_here
-LANGCHAIN_API_KEY=your_langchain_key_here
-
-# Server
-HOST=0.0.0.0
-PORT=8000
-
-# Security
-SECRET_KEY=your-super-secret-key-change-in-production
-ALGORITHM=HS256
-ACCESS_TOKEN_EXPIRE_MINUTES=30
-
-# CORS
-CORS_ORIGINS=["http://localhost:3000","http://localhost:8080"]
-
-# Logging
-LOG_LEVEL=INFO
-```
-
-5. **Initialize Database**
-```bash
-python -m alembic upgrade head
-# Or for SQLite (development):
-python app.py --init-db
-```
-
-6. **Run Development Server**
-```bash
-uvicorn app:app --reload --host 0.0.0.0 --port 8000
-```
-
-Application opens at:
-- API: `http://localhost:8000`
-- Swagger UI: `http://localhost:8000/docs`
-- ReDoc: `http://localhost:8000/redoc`
-
-## API Endpoints
-
-### Story Endpoints
-
-```http
-# Create new story
-POST /api/v1/stories
-Content-Type: application/json
-
-{
-  "title": "The Adventure Begins",
-  "initial_prompt": "You wake up in a mysterious forest...",
-  "genre": "fantasy"
-}
-
-Response:
-{
-  "story_id": "uuid",
-  "title": "The Adventure Begins",
-  "current_scene": "Scene description...",
-  "choices": [
-    {"id": "1", "text": "Go left"},
-    {"id": "2", "text": "Go right"}
-  ]
-}
-```
-
-```http
-# Get story status
-GET /api/v1/stories/{story_id}
-
-# Make a choice in story
-POST /api/v1/stories/{story_id}/choices/{choice_id}
-
-# Get story history
-GET /api/v1/stories/{story_id}/history
-
-# List all user stories
-GET /api/v1/stories/user/{user_id}
-```
-
-### User Endpoints
-
-```http
-# Register user
-POST /api/v1/users/register
-{
-  "username": "user123",
-  "email": "user@example.com",
-  "password": "securepassword"
-}
-
-# Get user profile
-GET /api/v1/users/{user_id}
-
-# Update preferences
-PUT /api/v1/users/{user_id}/preferences
-```
-
-### Health Check
-
-```http
-GET /api/v1/health
-
-Response:
-{
-  "status": "healthy",
-  "version": "1.0.0",
-  "timestamp": "2026-02-23T12:00:00Z"
-}
-```
-
-## Data Models
-
-### Pydantic Schemas
+### Application Setup
 
 ```python
-# Story Schema
-class StoryCreate(BaseModel):
-    title: str
-    initial_prompt: str
-    genre: str
-    max_turns: Optional[int] = 50
+# main.py
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZIPMiddleware
+from contextlib import asynccontextmanager
+from app.database import engine, Base
+from app.routers import users, posts, health
+import logging
 
-class StoryResponse(BaseModel):
-    story_id: str
-    title: str
-    current_scene: str
-    turn_count: int
-    choices: List[ChoiceResponse]
+# Setup logging
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
+
+# Lifespan context manager (startup/shutdown)
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Startup
+    logger.info("Starting up FastAPI application...")
+    async with engine.begin() as conn:
+        await conn.run_sync(Base.metadata.create_all)
+    yield
+    # Shutdown
+    logger.info("Shutting down...")
+    await engine.dispose()
+
+# Create FastAPI app with lifespan
+app = FastAPI(
+    title="FastAPI Application",
+    description="High-performance async API",
+    version="1.0.0",
+    lifespan=lifespan
+)
+
+# Add middleware
+app.add_middleware(GZIPMiddleware, minimum_size=1000)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000", "https://example.com"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# Include routers
+app.include_router(health.router, tags=["Health"])
+app.include_router(users.router, prefix="/api/v1/users", tags=["Users"])
+app.include_router(posts.router, prefix="/api/v1/posts", tags=["Posts"])
+
+@app.get("/", tags=["Root"])
+async def root():
+    """Root endpoint"""
+    return {
+        "message": "Welcome to FastAPI",
+        "docs": "/docs",
+        "redoc": "/redoc"
+    }
+```
+
+### Configuration Management
+
+```python
+# config.py
+from pydantic_settings import BaseSettings
+from typing import Optional
+import os
+
+class Settings(BaseSettings):
+    """Application configuration"""
+    
+    # API Configuration
+    API_TITLE: str = "FastAPI App"
+    API_VERSION: str = "1.0.0"
+    DEBUG: bool = False
+    
+    # Database
+    DATABASE_URL: str = os.getenv(
+        "DATABASE_URL",
+        "postgresql+asyncpg://user:password@localhost/fastapi_db"
+    )
+    
+    # Security
+    SECRET_KEY: str = os.getenv(
+        "SECRET_KEY",
+        "change-me-in-production"
+    )
+    ALGORITHM: str = "HS256"
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
+    
+    # CORS
+    ALLOWED_ORIGINS: list[str] = [
+        "http://localhost:3000",
+        "http://localhost:8000",
+    ]
+    
+    class Config:
+        env_file = ".env"
+        case_sensitive = True
+
+# Global settings instance
+settings = Settings()
+```
+
+## 📊 Data Validation with Pydantic
+
+### Request & Response Models
+
+```python
+# app/schemas/user.py
+from pydantic import BaseModel, EmailStr, Field
+from typing import Optional
+from datetime import datetime
+
+class UserBase(BaseModel):
+    """Base user schema"""
+    username: str = Field(
+        ...,
+        min_length=3,
+        max_length=50,
+        description="Username (3-50 characters)"
+    )
+    email: EmailStr = Field(
+        ...,
+        description="Valid email address"
+    )
+    full_name: Optional[str] = Field(
+        None,
+        max_length=100,
+        description="Full name"
+    )
+
+class UserCreate(UserBase):
+    """User creation schema (with password)"""
+    password: str = Field(
+        ...,
+        min_length=8,
+        max_length=100,
+        description="Password (min 8 characters)"
+    )
+
+class UserUpdate(BaseModel):
+    """User update schema (all optional)"""
+    email: Optional[EmailStr] = None
+    full_name: Optional[str] = None
+
+class UserResponse(UserBase):
+    """User response schema"""
+    id: int
     created_at: datetime
+    is_active: bool
+    
+    class Config:
+        # This tells Pydantic to serialize SQLAlchemy models
+        from_attributes = True
+
+class UserList(BaseModel):
+    """Paginated user list"""
+    items: list[UserResponse]
+    total: int
+    page: int
+    pages: int
+```
+
+### Validation Examples
+
+```python
+# app/schemas/post.py
+from pydantic import BaseModel, Field, field_validator
+from typing import Optional
+from datetime import datetime
+
+class PostCreate(BaseModel):
+    title: str = Field(
+        ...,
+        min_length=5,
+        max_length=200,
+        description="Post title"
+    )
+    content: str = Field(
+        ...,
+        min_length=10,
+        description="Post content"
+    )
+    tags: Optional[list[str]] = Field(
+        None,
+        max_items=10,
+        description="Post tags"
+    )
+    
+    @field_validator('tags')
+    @classmethod
+    def validate_tags(cls, v):
+        """Custom validator for tags"""
+        if v:
+            # Ensure tags are lowercase and unique
+            return [tag.lower() for tag in set(v)]
+        return v
+
+class PostResponse(PostCreate):
+    id: int
+    author_id: int
+    created_at: datetime
+    updated_at: datetime
     
     class Config:
         from_attributes = True
-
-# Choice Schema
-class ChoiceResponse(BaseModel):
-    id: str
-    text: str
-    consequence: str
-
-# User Schema
-class UserCreate(BaseModel):
-    username: str
-    email: EmailStr
-    password: str
-
-class UserResponse(BaseModel):
-    id: str
-    username: str
-    email: str
-    created_at: datetime
 ```
 
-## API Documentation Example
+## 🔌 API Routes
 
-### Choose Your Own Story Flow
-
-```
-1. User Registration
-   POST /api/v1/users/register
-   
-2. Create Story
-   POST /api/v1/stories
-   Returns: story_id, initial_scene, choices
-   
-3. Make Choice
-   POST /api/v1/stories/{story_id}/choices/{choice_id}
-   
-4. Receive New Scene
-   AI generates next scene based on choice
-   New choices presented
-   
-5. Repeat Steps 3-4
-   Continue story progression
-   
-6. End Story
-   Story concludes or player exits
-   Results saved to database
-```
-
-## Async/Await Implementation
-
-### Async Endpoint Example
+### RESTful Endpoints
 
 ```python
-from fastapi import FastAPI, BackgroundTasks
+# app/routers/users.py
+from fastapi import APIRouter, Depends, HTTPException, status, Query
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy import select
+from app.database import get_session
+from app.models import User
+from app.schemas.user import (
+    UserCreate, UserResponse, UserList, UserUpdate
+)
+from app.dependencies import get_current_user, hash_password
+import logging
 
-app = FastAPI()
+logger = logging.getLogger(__name__)
+router = APIRouter()
 
-@app.post("/api/v1/stories")
-async def create_story(
-    story: StoryCreate,
-    db: AsyncSession = Depends(get_db),
-    background_tasks: BackgroundTasks
+@router.post(
+    "",
+    response_model=UserResponse,
+    status_code=status.HTTP_201_CREATED,
+    summary="Create new user"
+)
+async def create_user(
+    user_create: UserCreate,
+    session: AsyncSession = Depends(get_session)
 ):
-    # Create story in database
-    db_story = await db.execute(
-        insert(Story).values(**story.dict())
-    )
+    """
+    Create a new user.
     
-    # Generate initial scene asynchronously
-    background_tasks.add_task(
-        generate_initial_scene,
-        db_story.story_id
-    )
+    - **username**: Unique username (3-50 chars)
+    - **email**: Valid email address
+    - **password**: Minimum 8 characters
+    """
     
-    return {"story_id": db_story.story_id, "status": "Creating..."}
-```
-
-## AI Integration
-
-### LangChain Integration for Story Generation
-
-```python
-from langchain.llms import OpenAI
-from langchain.chains import LLMChain
-from langchain.prompts import PromptTemplate
-
-class StoryGenerator:
-    def __init__(self):
-        self.llm = OpenAI(model_name="gpt-3.5-turbo")
-        self.prompt = PromptTemplate(
-            input_variables=["scene", "choice"],
-            template="Continue the story: {scene}\nUser chose: {choice}"
+    # Check if user exists
+    stmt = select(User).where(User.email == user_create.email)
+    result = await session.execute(stmt)
+    if result.scalar_one_or_none():
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Email already registered"
         )
-        self.chain = LLMChain(llm=self.llm, prompt=self.prompt)
     
-    async def generate_next_scene(self, scene: str, choice: str):
-        result = await self.chain.arun(scene=scene, choice=choice)
-        return result
-```
-
-## Dependency Injection
-
-### Custom Dependencies
-
-```python
-from fastapi import Depends, HTTPException, status
-from sqlalchemy.ext.asyncio import AsyncSession
-
-async def get_db() -> AsyncSession:
-    async with SessionLocal() as session:
-        try:
-            yield session
-        finally:
-            await session.close()
-
-async def get_current_user(
-    token: str = Depends(oauth2_scheme)
-) -> User:
-    payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
-    user_id = payload.get("sub")
-    user = await get_user(user_id)
-    if not user:
-        raise HTTPException(status_code=401)
+    # Create new user
+    user = User(
+        username=user_create.username,
+        email=user_create.email,
+        password_hash=hash_password(user_create.password)
+    )
+    
+    session.add(user)
+    await session.commit()
+    await session.refresh(user)
+    
+    logger.info(f"New user created: {user.username}")
     return user
 
-@app.post("/api/v1/stories")
-async def create_story(
-    story: StoryCreate,
-    current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_db)
+@router.get(
+    "",
+    response_model=UserList,
+    summary="List all users"
+)
+async def list_users(
+    skip: int = Query(0, ge=0, description="Number to skip"),
+    limit: int = Query(10, ge=1, le=100, description="Max items"),
+    session: AsyncSession = Depends(get_session)
 ):
-    ...
-```
+    """Get paginated list of users"""
+    
+    # Get total count
+    count_stmt = select(User)
+    result = await session.execute(count_stmt)
+    total = len(result.scalars().all())
+    
+    # Get paginated results
+    stmt = select(User).offset(skip).limit(limit)
+    result = await session.execute(stmt)
+    users = result.scalars().all()
+    
+    pages = (total + limit - 1) // limit  # Ceiling division
+    
+    return UserList(
+        items=users,
+        total=total,
+        page=skip // limit + 1,
+        pages=pages
+    )
 
-## Error Handling
-
-### Custom Exceptions
-
-```python
-from fastapi import HTTPException, status
-
-class StoryNotFoundError(HTTPException):
-    def __init__(self):
-        super().__init__(
+@router.get("/{user_id}", response_model=UserResponse)
+async def get_user(
+    user_id: int = Query(..., gt=0),
+    session: AsyncSession = Depends(get_session)
+):
+    """Get specific user by ID"""
+    stmt = select(User).where(User.id == user_id)
+    result = await session.execute(stmt)
+    user = result.scalar_one_or_none()
+    
+    if not user:
+        raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
-            detail="Story not found"
+            detail="User not found"
         )
+    
+    return user
 
-class InvalidChoiceError(HTTPException):
-    def __init__(self):
-        super().__init__(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Invalid choice"
+@router.put("/{user_id}", response_model=UserResponse)
+async def update_user(
+    user_id: int,
+    user_update: UserUpdate,
+    current_user: User = Depends(get_current_user),
+    session: AsyncSession = Depends(get_session)
+):
+    """Update user (must be authenticated)"""
+    
+    # Check authorization
+    if current_user.id != user_id:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Not authorized to update this user"
         )
-
-# Usage
-@app.get("/api/v1/stories/{story_id}")
-async def get_story(story_id: str):
-    story = await get_story_from_db(story_id)
-    if not story:
-        raise StoryNotFoundError()
-    return story
+    
+    # Find user
+    stmt = select(User).where(User.id == user_id)
+    result = await session.execute(stmt)
+    user = result.scalar_one_or_none()
+    
+    if not user:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="User not found"
+        )
+    
+    # Update fields
+    if user_update.email:
+        user.email = user_update.email
+    if user_update.full_name:
+        user.full_name = user_update.full_name
+    
+    await session.commit()
+    await session.refresh(user)
+    
+    logger.info(f"User updated: {user.username}")
+    return user
 ```
 
-## Testing
+## 🔐 Authentication & Dependencies
 
-### Unit Tests with Pytest
+### JWT Authentication
 
 ```python
+# app/dependencies.py
+from fastapi import Depends, HTTPException, status
+from fastapi.security import HTTPBearer, HTTPAuthenticationCredentials
+from jose import JWTError, jwt
+from datetime import datetime, timedelta, timezone
+from passlib.context import CryptContext
+from app.config import settings
+from app.models import User
+from app.database import get_session
+import logging
+
+logger = logging.getLogger(__name__)
+
+# Password hashing
+pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+
+def hash_password(password: str) -> str:
+    return pwd_context.hash(password)
+
+def verify_password(plain_password: str, hashed: str) -> bool:
+    return pwd_context.verify(plain_password, hashed)
+
+def create_access_token(data: dict, expires_delta: timedelta = None) -> str:
+    """Create JWT access token"""
+    to_encode = data.copy()
+    
+    if expires_delta:
+        expire = datetime.now(timezone.utc) + expires_delta
+    else:
+        expire = datetime.now(timezone.utc) + timedelta(
+            minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES
+        )
+    
+    to_encode.update({"exp": expire})
+    encoded_jwt = jwt.encode(
+        to_encode,
+        settings.SECRET_KEY,
+        algorithm=settings.ALGORITHM
+    )
+    
+    return encoded_jwt
+
+# HTTP Bearer security scheme
+security = HTTPBearer()
+
+async def get_current_user(
+    credentials: HTTPAuthenticationCredentials = Depends(security),
+    session: AsyncSession = Depends(get_session)
+) -> User:
+    """Dependency for getting current authenticated user"""
+    
+    token = credentials.credentials
+    
+    try:
+        payload = jwt.decode(
+            token,
+            settings.SECRET_KEY,
+            algorithms=[settings.ALGORITHM]
+        )
+        user_id: int = payload.get("sub")
+        if user_id is None:
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Invalid authentication credentials"
+            )
+    except JWTError:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid token"
+        )
+    
+    # Get user from database
+    stmt = select(User).where(User.id == user_id)
+    result = await session.execute(stmt)
+    user = result.scalar_one_or_none()
+    
+    if user is None:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="User not found"
+        )
+    
+    return user
+```
+
+## 🔌 WebSockets
+
+### Real-time Communication
+
+```python
+# app/routers/websocket.py
+from fastapi import APIRouter, WebSocket, WebSocketDisconnect
+import json
+import logging
+
+logger = logging.getLogger(__name__)
+router = APIRouter()
+
+class ConnectionManager:
+    """Manage WebSocket connections"""
+    
+    def __init__(self):
+        self.active_connections: dict[str, list[WebSocket]] = {}
+    
+    async def connect(self, websocket: WebSocket, room_id: str):
+        await websocket.accept()
+        if room_id not in self.active_connections:
+            self.active_connections[room_id] = []
+        self.active_connections[room_id].append(websocket)
+        logger.info(f"Client connected to room {room_id}")
+    
+    def disconnect(self, websocket: WebSocket, room_id: str):
+        self.active_connections[room_id].remove(websocket)
+        logger.info(f"Client disconnected from room {room_id}")
+    
+    async def broadcast(self, message: dict, room_id: str):
+        """Send message to all clients in room"""
+        for connection in self.active_connections.get(room_id, []):
+            try:
+                await connection.send_json(message)
+            except Exception as e:
+                logger.error(f"Error broadcasting: {e}")
+
+manager = ConnectionManager()
+
+@router.websocket("/ws/{room_id}")
+async def websocket_endpoint(websocket: WebSocket, room_id: str):
+    """WebSocket endpoint for real-time chat"""
+    await manager.connect(websocket, room_id)
+    
+    try:
+        while True:
+            data = await websocket.receive_text()
+            message = json.loads(data)
+            
+            # Broadcast to room
+            await manager.broadcast({
+                "type": "message",
+                "data": message,
+                "room_id": room_id
+            }, room_id)
+    
+    except WebSocketDisconnect:
+        manager.disconnect(websocket, room_id)
+```
+
+## 🚀 Testing
+
+### Pytest Integration
+
+```python
+# tests/test_users.py
 import pytest
 from fastapi.testclient import TestClient
+from main import app
+from app.database import get_session
+from app.models import User
+from app.schemas.user import UserCreate
 
 @pytest.fixture
 def client():
     return TestClient(app)
 
-def test_create_story(client):
+@pytest.fixture
+async def test_user(async_session):
+    """Create test user"""
+    user = User(
+        username="testuser",
+        email="test@example.com",
+        password_hash="hashed_password"
+    )
+    async_session.add(user)
+    await async_session.commit()
+    return user
+
+def test_create_user(client):
+    """Test user creation"""
     response = client.post(
-        "/api/v1/stories",
+        "/api/v1/users",
         json={
-            "title": "Test Story",
-            "initial_prompt": "Once upon a time...",
-            "genre": "fantasy"
+            "username": "newuser",
+            "email": "new@example.com",
+            "password": "password123"
         }
     )
     assert response.status_code == 201
-    assert response.json()["title"] == "Test Story"
+    assert response.json()["username"] == "newuser"
 
-def test_get_nonexistent_story(client):
-    response = client.get("/api/v1/stories/invalid-id")
+def test_get_user_not_found(client):
+    """Test getting non-existent user"""
+    response = client.get("/api/v1/users/9999")
     assert response.status_code == 404
+
+def test_list_users(client):
+    """Test user listing with pagination"""
+    response = client.get(
+        "/api/v1/users?skip=0&limit=10"
+    )
+    assert response.status_code == 200
+    assert "items" in response.json()
 ```
 
-Run tests:
-```bash
-pytest tests/ -v
-pytest tests/ --cov=app  # With coverage
+## 🌟 Interview Talking Points
+
+### Q: Why FastAPI over Flask/Django?
+```
+FastAPI Advantages:
+✓ Async by default (non-blocking I/O)
+✓ Built-in data validation (Pydantic)
+✓ Automatic API documentation (Swagger, ReDoc)
+✓ ~2-3x faster than Django
+✓ Modern Python (dataclasses, type hints)
+✓ Perfect for APIs and microservices
 ```
 
-## Performance Optimization
-
-### Caching with Redis
-
+### Q: How to handle database transactions?
 ```python
-from fastapi_cache2 import FastAPICache2
-from fastapi_cache2.backends.redis import RedisBackend
-
-@app.get("/api/v1/stories/{story_id}")
-@cached(namespace="stories", expire=3600)
-async def get_story(story_id: str):
-    return await db.get_story(story_id)
+# Async transaction context
+async with engine.begin() as conn:
+    result = await conn.execute(query)
+    # Auto-commit on exit or rollback on error
 ```
 
-### Database Query Optimization
+## 🌟 Portfolio Value
 
-```python
-# Use SQLAlchemy selectinload for eager loading
-from sqlalchemy.orm import selectinload
+✅ Modern async Python mastery
+✅ High-performance API design
+✅ Type safety with Pydantic
+✅ JWT authentication patterns
+✅ Real-time WebSocket capabilities
+✅ Production-grade async database
+✅ Automatic API documentation
+✅ Cloud-native architecture
 
-stmt = select(Story).options(
-    selectinload(Story.choices),
-    selectinload(Story.user)
-)
-```
+## 📄 License
 
-### Pagination
-
-```python
-@app.get("/api/v1/stories/user/{user_id}")
-async def list_user_stories(
-    user_id: str,
-    skip: int = 0,
-    limit: int = 10
-):
-    stories = await db.query(Story)\
-        .filter(Story.user_id == user_id)\
-        .offset(skip)\
-        .limit(limit)\
-        .all()
-    return stories
-```
-
-## Deployment
-
-### Docker
-
-```dockerfile
-FROM python:3.11
-
-WORKDIR /app
-
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-
-COPY . .
-
-CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000"]
-```
-
-Docker Compose:
-```yaml
-version: '3.8'
-services:
-  api:
-    build: .
-    ports:
-      - "8000:8000"
-    environment:
-      DATABASE_URL: postgresql://user:password@db/fastapi_db
-    depends_on:
-      - db
-      - redis
-  
-  db:
-    image: postgres:15
-    environment:
-      POSTGRES_PASSWORD: password
-      POSTGRES_DB: fastapi_db
-  
-  redis:
-    image: redis:7
-```
-
-### Production Server (Gunicorn + Uvicorn)
-
-```bash
-pip install gunicorn
-gunicorn -w 4 -k uvicorn.workers.UvicornWorker -b 0.0.0.0:8000 app:app
-```
-
-## Monitoring & Logging
-
-### Structured Logging
-
-```python
-import logging
-from logging.config import dictConfig
-
-import logging
-
-logging_config = {
-    "version": 1,
-    "disable_existing_loggers": False,
-    "formatters": {
-        "default": {
-            "format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s",
-        },
-    },
-    "handlers": {
-        "default": {
-            "formatter": "default",
-            "class": "logging.StreamHandler",
-            "stream": "ext://sys.stdout",
-        },
-    },
-    "root": {
-        "level": "INFO",
-        "handlers": ["default"],
-    },
-}
-
-dictConfig(logging_config)
-logger = logging.getLogger(__name__)
-```
-
-## Security Best Practices
-
-✅ **Authentication** - JWT tokens with expiration
-✅ **Authorization** - Role-based access control
-✅ **Input Validation** - Pydantic models
-✅ **CORS** - Restricted origins
-✅ **Rate Limiting** - Endpoint throttling
-✅ **Secrets Management** - Environment variables
-✅ **SQL Injection** - Parameterized queries
-✅ **HTTPS** - TLS/SSL in production
-
-## API Versioning
-
-```python
-# v1 routes
-@app.get("/api/v1/stories")
-async def list_stories_v1():
-    ...
-
-# v2 routes (when needed)
-@app.get("/api/v2/stories")
-async def list_stories_v2():
-    ...
-```
-
-## Documentation Examples
-
-### Swagger UI Customization
-
-```python
-app = FastAPI(
-    title="Choose Your Own Story API",
-    description="AI-powered interactive storytelling API",
-    version="1.0.0",
-    docs_url="/docs",
-    redoc_url="/redoc"
-)
-```
-
-## Contributing
-
-1. Fork repository
-2. Create feature branch
-3. Write tests for new features
-4. Ensure all tests pass
-5. Submit pull request
-
-## Future Enhancements
-
-- [ ] Streaming responses for real-time updates
-- [ ] WebSocket support for live narratives
-- [ ] Multi-turn conversation memory
-- [ ] Story branching analytics
-- [ ] User preference learning
-- [ ] Story export to multiple formats
-- [ ] Community story sharing
-- [ ] Advanced authentication (OAuth2)
-
-## Troubleshooting
-
-### Common Issues
-
-**CORS Errors**
-- Check CORS_ORIGINS in .env
-- Verify frontend URL matches allowed origins
-
-**Database Connection Failed**
-- Verify DATABASE_URL is correct
-- Check database service is running
-- Review connection permissions
-
-**API Documentation Not Loading**
-- Ensure FastAPI is running
-- Try clearing browser cache
-- Check if docs_url is enabled
-
-## License
-
-MIT License - Free for educational and commercial use
-
-## Author
-
-Pateti Chandu (Sunny-commit)
-
-## Support
-
-- GitHub Issues for bug reports
-- Discussions for feature requests
-- Documentation wiki for examples
-
-## Quick References
-
-- [FastAPI Documentation](https://fastapi.tiangolo.com/)
-- [Pydantic Documentation](https://docs.pydantic.dev/)
-- [SQLAlchemy Documentation](https://docs.sqlalchemy.org/)
-- [OpenAPI Specification](https://spec.openapis.org/)
+MIT License - Educational Use
 
 ---
 
-**Building High-Performance APIs with FastAPI** ⚡🚀
-
-Production-ready, type-safe, and documented APIs at your fingertips.
+**Next Development**:
+1. GraphQL integration
+2. API rate limiting
+3. Caching strategies
+4. Message queue (RabbitMQ/Redis)
+5. Kubernetes deployment
